@@ -1,0 +1,131 @@
+@import '../../styles/variables.css';
+
+/* Variables de dimensiones para fácil ajuste */
+:root {
+  --sidebar-width: 240px;
+  --header-height: 64px;
+}
+
+/* Contenedor principal */
+.layout-wrapper {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--color-neutral-50);
+}
+
+/* Área principal (a la derecha del sidebar) */
+.layout-main {
+  flex: 1;
+  margin-left: var(--sidebar-width); /* Espacio para el sidebar */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header superior FIJO */
+.layout-header {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-width); /* Comienza después del sidebar */
+  right: 0;
+  height: var(--header-height);
+  z-index: 50;
+  background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%); /* Gradiente oscuro sutil */
+  color: var(--color-white);
+  padding: 0 var(--spacing-xl);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--box-shadow-md);
+}
+
+.header-brand {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.logout-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background-color: var(--color-error);
+  color: var(--color-white);
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--transition-duration-normal) var(--transition-timing-function),
+              transform var(--transition-duration-normal) var(--transition-timing-function);
+}
+
+.logout-button:hover {
+  background-color: var(--color-error-dark);
+  transform: translateY(-1px);
+}
+
+.logout-button:active {
+  transform: translateY(0);
+}
+
+/* Contenido principal */
+.layout-content {
+  flex: 1;
+  margin-top: var(--header-height); /* Espacio para el header fijo */
+  padding: 0;
+  background-color: var(--color-white);
+  overflow-y: auto;
+  min-height: calc(100vh - var(--header-height));
+}
+
+/* Responsive - Tablets */
+@media (max-width: 768px) {
+  :root {
+    --sidebar-width: 200px;
+    --header-height: 56px;
+  }
+
+  .header-brand {
+    font-size: var(--font-size-lg);
+  }
+
+  .logout-button {
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* Responsive - Móviles */
+@media (max-width: 480px) {
+  :root {
+    --sidebar-width: 60px;
+    --header-height: 48px;
+  }
+
+  .layout-header {
+    padding: 0 var(--spacing-md);
+  }
+
+  .header-brand span {
+    display: none;
+  }
+
+  .logout-button {
+    padding: var(--spacing-sm);
+  }
+
+  .logout-button svg {
+    margin: 0;
+  }
+
+  .logout-button span {
+    display: none;
+  }
+}
